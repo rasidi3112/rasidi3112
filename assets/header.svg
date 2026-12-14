@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-labelledby="t d">
+  <title id="t">Ahmad Rasidi</title>
+  <desc id="d">Quantum computing and AI. An animated three-qubit circuit and a Bloch sphere.</desc>
+  <defs>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFD21E"/>
+      <stop offset="1" stop-color="#FF9D00"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.88" cy="0.1" r="0.45">
+      <stop offset="0" stop-color="#FFE9A8" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#EEF0F4"/>
+    </pattern>
+    <clipPath id="card"><rect width="1200" height="340" rx="20"/></clipPath>
+  </defs>
+  <style>
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+    .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,"DejaVu Sans",sans-serif}
+    .wire{stroke:#E3E6EC;stroke-width:1.6}
+    .gate{fill:#fff;stroke:#D5D9E2;stroke-width:1.3}
+    .gt{fill:#374151;font-size:14px;text-anchor:middle;dominant-baseline:central}
+    .lbl{fill:#9CA3AF;font-size:14px;text-anchor:end;dominant-baseline:central}
+    .acc{fill:#FF9D00}
+    .tgt{fill:#fff;stroke:#FF9D00;stroke-width:1.6}
+    .pulse{fill:#FFB020;opacity:0;animation:run 6s cubic-bezier(.45,.05,.55,.95) infinite}
+    .p2{animation-delay:.35s}.p3{animation-delay:.7s}.p4{animation-delay:1.05s}
+    @keyframes run{0%{transform:translateX(0);opacity:0}6%{opacity:.9}88%{opacity:.9}100%{transform:translateX(780px);opacity:0}}
+    .bit{fill:#111827;font-size:16px;font-weight:700;text-anchor:middle;dominant-baseline:central;animation:flick 6s steps(1) infinite}
+    .b{animation-delay:.35s}.c{animation-delay:.7s}.d{animation-delay:1.05s}
+    @keyframes flick{0%,85%{opacity:.2}90%,100%{opacity:1}}
+    .spin{transform-origin:1050px 104px;animation:prec 14s linear infinite}
+    @keyframes prec{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+    .in{opacity:0;animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+    .i1{animation-delay:.1s}.i2{animation-delay:.25s}.i3{animation-delay:.6s}
+    @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    .grow{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);animation:grow 1s .55s cubic-bezier(.2,.8,.2,1) forwards}
+    @keyframes grow{to{transform:scaleX(1)}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}.pulse{opacity:0}.bit,.in{opacity:1}.grow{transform:none}}
+  </style>
+
+  <g clip-path="url(#card)">
+    <rect width="1200" height="340" fill="#FFFFFF"/>
+    <rect width="1200" height="340" fill="url(#dots)"/>
+    <rect width="1200" height="340" fill="url(#sun)"/>
+  </g>
+  <rect x=".75" y=".75" width="1198.5" height="338.5" rx="20" fill="none" stroke="#E5E7EB" stroke-width="1.5"/>
+
+  <g class="in i1">
+    <rect x="60" y="58" width="128" height="28" rx="14" fill="#FFF7E0" stroke="#FFE08A"/>
+    <circle cx="78" cy="72" r="5" fill="url(#warm)"/>
+    <text x="92" y="77" class="mono" font-size="13" fill="#8A5A00">quantum × ai</text>
+  </g>
+  <text x="58" y="146" class="sans in i2" font-size="58" font-weight="800" fill="#111827" letter-spacing="-.5">Ahmad Rasidi</text>
+  <rect x="60" y="162" width="132" height="5" rx="2.5" fill="url(#warm)" class="grow"/>
+
+  <!-- Bloch sphere -->
+  <circle cx="1050" cy="104" r="58" fill="#fff" stroke="#E5E7EB" stroke-width="1.5"/>
+  <ellipse cx="1050" cy="104" rx="58" ry="16" fill="none" stroke="#E5E7EB" stroke-dasharray="3 4"/>
+  <line x1="1050" y1="40" x2="1050" y2="168" stroke="#EEF0F4"/>
+  <text x="1050" y="32" class="mono" font-size="11" fill="#9CA3AF" text-anchor="middle">|0⟩</text>
+  <text x="1050" y="184" class="mono" font-size="11" fill="#9CA3AF" text-anchor="middle">|1⟩</text>
+  <g class="spin">
+    <line x1="1050" y1="104" x2="1088" y2="62" stroke="url(#warm)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="1088" cy="62" r="5" fill="#FF9D00"/>
+  </g>
+  <circle cx="1050" cy="104" r="2.5" fill="#9CA3AF"/>
+
+  <!-- circuit -->
+  <g class="mono">
+    <text x="130" y="230" class="lbl">q₀</text><text x="130" y="262" class="lbl">q₁</text>
+    <text x="130" y="294" class="lbl">q₂</text>
+  </g>
+  <line x1="146" y1="230" x2="960" y2="230" class="wire"/>
+  <line x1="146" y1="262" x2="960" y2="262" class="wire"/>
+  <line x1="146" y1="294" x2="960" y2="294" class="wire"/>
+
+  <circle cx="150" cy="230" r="4" class="pulse"/>
+  <circle cx="150" cy="262" r="4" class="pulse p2"/>
+  <circle cx="150" cy="294" r="4" class="pulse p3"/>
+
+  <g class="mono">
+    <rect x="184" y="216" width="28" height="28" rx="6" class="gate"/><text x="198" y="230" class="gt">H</text>
+    <rect x="184" y="248" width="28" height="28" rx="6" class="gate"/><text x="198" y="262" class="gt">H</text>
+    <rect x="184" y="280" width="28" height="28" rx="6" class="gate"/><text x="198" y="294" class="gt">H</text>
+  </g>
+  <line x1="290" y1="230" x2="290" y2="272" stroke="#FF9D00" stroke-width="1.6"/>
+  <circle cx="290" cy="230" r="4.5" class="acc"/><circle cx="290" cy="262" r="10" class="tgt"/>
+  <line x1="370" y1="262" x2="370" y2="304" stroke="#FF9D00" stroke-width="1.6"/>
+  <circle cx="370" cy="262" r="4.5" class="acc"/><circle cx="370" cy="294" r="10" class="tgt"/>
+
+  <g class="mono">
+    <rect x="450" y="216" width="58" height="28" rx="6" class="gate"/><text x="479" y="230" class="gt" font-size="12">Rʏ(θ)</text>
+    <rect x="450" y="248" width="58" height="28" rx="6" class="gate"/><text x="479" y="262" class="gt" font-size="12">Rʏ(θ)</text>
+    <rect x="450" y="280" width="58" height="28" rx="6" class="gate"/><text x="479" y="294" class="gt" font-size="12">Rʏ(θ)</text>
+  </g>
+
+  <g class="mono">
+    <rect x="590" y="212" width="190" height="100" rx="12" fill="#FFFBF0" stroke="#FFE08A" stroke-dasharray="4 4"/>
+    <text x="685" y="254" fill="#8A5A00" font-size="14" text-anchor="middle">neural network</text>
+    <text x="685" y="276" fill="#B08A3E" font-size="12" text-anchor="middle">∇θ ⟨ψ|H|ψ⟩</text>
+  </g>
+
+  <g fill="#fff" stroke="#111827" stroke-width="1.3">
+    <rect x="900" y="216" width="34" height="28" rx="6"/><path d="M907 238 A10 10 0 0 1 927 238" fill="none"/><line x1="917" y1="238" x2="925" y2="226"/>
+    <rect x="900" y="248" width="34" height="28" rx="6"/><path d="M907 270 A10 10 0 0 1 927 270" fill="none"/><line x1="917" y1="270" x2="925" y2="258"/>
+    <rect x="900" y="280" width="34" height="28" rx="6"/><path d="M907 302 A10 10 0 0 1 927 302" fill="none"/><line x1="917" y1="302" x2="925" y2="290"/>
+  </g>
+  <g class="mono">
+    <text x="990" y="230" class="bit">1</text><text x="990" y="262" class="bit b">1</text><text x="990" y="294" class="bit c">1</text>
+  </g>
+</svg>

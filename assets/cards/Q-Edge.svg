@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="88" viewBox="0 0 440 88" role="img" aria-label="Q-Edge, Quantum ML, Python, 63 stars">
+  <title>Q-Edge</title>
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD21E"/><stop offset="1" stop-color="#FF9D00"/></linearGradient>
+    <linearGradient id="light" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFD21E" stop-opacity="0"/><stop offset=".5" stop-color="#FFD21E" stop-opacity=".16"/><stop offset="1" stop-color="#FFD21E" stop-opacity="0"/></linearGradient>
+    <clipPath id="clip"><rect x="1" y="1" width="438" height="86" rx="14"/></clipPath>
+  </defs>
+  <style>
+    .o{font:15px -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Inter,Helvetica,Arial,&quot;DejaVu Sans&quot;,sans-serif;fill:#9CA3AF}
+    .n{font:600 15px -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Inter,Helvetica,Arial,&quot;DejaVu Sans&quot;,sans-serif;fill:#111827}
+    .m{font:13px -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Inter,Helvetica,Arial,&quot;DejaVu Sans&quot;,sans-serif;fill:#6B7280}
+    .s{font:700 20px -apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Inter,Helvetica,Arial,&quot;DejaVu Sans&quot;,sans-serif;fill:#fff}
+    .rise{opacity:0;transform-box:view-box;animation:rise .8s 0.48s cubic-bezier(.2,.8,.2,1) forwards}
+    @keyframes rise{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+    .pop{transform-box:fill-box;transform-origin:center;transform:scale(.4);animation:pop .7s 0.73s cubic-bezier(.3,1.6,.5,1) forwards}
+    @keyframes pop{to{transform:scale(1)}}
+    .sheen{transform:translateX(-160px);animation:sheen 7s 2.17s cubic-bezier(.4,0,.2,1) infinite}
+    @keyframes sheen{0%{transform:translateX(-160px)}22%,100%{transform:translateX(560px)}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}.rise{opacity:1}.pop{transform:none}.sheen{display:none}}
+  </style>
+  <g class="rise">
+    <rect x="1" y="1" width="438" height="86" rx="14" fill="#fff" stroke="#E5E7EB" stroke-width="1.5"/>
+    <g clip-path="url(#clip)"><g transform="skewX(-20)"><rect class="sheen" x="0" y="-20" width="120" height="130" fill="url(#light)"/></g></g>
+    <g class="pop">
+      <rect x="18" y="20" width="48" height="48" rx="12" fill="url(#accent)"/>
+      <text x="42" y="45" class="s" text-anchor="middle" dominant-baseline="central">ψ</text>
+    </g>
+    <text x="82" y="38" class="o">rasidi3112/<tspan class="n">Q-Edge</tspan></text>
+    <text x="82" y="64" class="m">Quantum ML  ·  <tspan fill="#3572A5">●</tspan> Python  ·  ☆ 63</text>
+  </g>
+</svg>
