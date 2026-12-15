@@ -29,7 +29,7 @@
   </tr>
 </table>
 
-<sub>Also merged in Ant Design, RAGFlow, Logseq and Open WebUI · <a href="https://github.com/search?q=author%3Arasidi3112%20is%3Apr%20is%3Amerged&amp;type=pullrequests">all merged PRs →</a></sub>
+<sub>Also merged in Open WebUI, Ant Design, RAGFlow and Logseq · <a href="https://github.com/search?q=author%3Arasidi3112%20is%3Apr%20is%3Amerged&amp;type=pullrequests">all merged PRs →</a></sub>
 <!-- CONTRIB:END -->
 
 ### Projects
