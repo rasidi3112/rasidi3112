@@ -7,8 +7,6 @@
 
 <p align="center">
   <img src="assets/readout.svg" height="28" alt="Stars, repositories and top languages across my public repositories"/>
-  <br/>
-  <img src="https://komarev.com/ghpvc/?username=rasidi3112&label=Profile%20Views&color=6FA8DC&style=flat" alt="Profile view counter" />
 </p>
 
 ### Open-source contributions
@@ -51,3 +49,7 @@
 </p>
 
 <sub><b>Stack</b> · Qiskit · PennyLane · PyTorch · NumPy/SciPy · CuPy · Ollama · MCP · TypeScript · React · Three.js · Streamlit · Flutter</sub>
+
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=rasidi3112&label=Profile%20Views&color=6FA8DC&style=flat" alt="Profile view counter" />
+</p>
