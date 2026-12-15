@@ -184,7 +184,7 @@ def readout(repos: list[dict]) -> str:
     own = [r for r in repos if not r.get("fork") and r["name"].lower() != USER.lower()]
     stars = sum(r.get("stargazers_count", 0) for r in own)
     langs = Counter(r["language"] for r in own if r.get("language"))
-    pills = [f"☆ {fmt(stars)} stars", f"{len(own)} public repos"] + [l for l, _ in langs.most_common(3)]
+    pills = [f"☆ {fmt(stars)} stars", f"{len(own)} original repos"] + [l for l, _ in langs.most_common(3)]
     x, body = 0, ""
     for k, p in enumerate(pills):
         w = 22 + 8.2 * len(p)
@@ -192,7 +192,7 @@ def readout(repos: list[dict]) -> str:
                  f'<rect x="{x + 1}" y="1" width="{w:.0f}" height="34" rx="17" fill="#fff" stroke="#E5E7EB" stroke-width="1.5"/>'
                  f'<text x="{x + 1 + w / 2:.0f}" y="23" class="p" text-anchor="middle">{escape(p)}</text></g>')
         x += w + 10
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{x:.0f}" height="36" viewBox="0 0 {x:.0f} 36" role="img" aria-label="{stars} stars across {len(own)} public repositories">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{x:.0f}" height="36" viewBox="0 0 {x:.0f} 36" role="img" aria-label="{stars} stars across {len(own)} original public repositories">
   <style>
     .p{{font:500 14px {SANS};fill:#374151}}
     .pill{{opacity:0;animation:in .6s cubic-bezier(.2,.8,.2,1) forwards}}
