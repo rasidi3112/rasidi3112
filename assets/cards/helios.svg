@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="440" height="88" viewBox="0 0 440 88" role="img" aria-label="helios, AI Systems, Python, 11 stars">
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="88" viewBox="0 0 440 88" role="img" aria-label="helios, AI Systems, Python, 12 stars">
   <title>helios</title>
   <defs>
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EE7B7"/><stop offset="1" stop-color="#10B981"/></linearGradient>
@@ -26,6 +26,6 @@
       <text x="42" y="45" class="s" text-anchor="middle" dominant-baseline="central">∇</text>
     </g>
     <text x="82" y="38" class="o">rasidi3112/<tspan class="n">helios</tspan></text>
-    <text x="82" y="64" class="m">AI Systems  ·  <tspan fill="#3572A5">●</tspan> Python  ·  ☆ 11</text>
+    <text x="82" y="64" class="m">AI Systems  ·  <tspan fill="#3572A5">●</tspan> Python  ·  ☆ 12</text>
   </g>
 </svg>
