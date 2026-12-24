@@ -45,14 +45,22 @@ NAMES = {
     "amazon-braket": "Amazon Braket", "kubernetes": "Kubernetes", "google-gemini": "Google Gemini",
     "flutter": "Flutter", "keras-team": "Keras", "aws-amplify": "AWS Amplify", "mui": "MUI",
     "ant-design": "Ant Design", "open-webui": "Open WebUI", "logseq": "Logseq",
-    "infiniflow": "RAGFlow", "langgenius": "Dify", "hashgraph-online": "Hashgraph Online", "nasa": "NASA",
+    "infiniflow": "RAGFlow", "langgenius": "Dify", "apple": "Apple", "angular": "Angular",
+    "googlechrome": "Google Chrome", "hashgraph-online": "Hashgraph Online", "nasa": "NASA",
 }
 
-# What the work was about, per organisation. Default: the repository's name.
-AREAS = {
-    "microsoft": "OpenQASM", "nvidia": "CUDA-Q Pulse", "google-deepmind": "MuJoCo",
-    "amazon-braket": "Quantum SDK", "kubernetes": "Website", "google-gemini": "Cookbook",
-    "flutter": "Website", "keras-team": "keras.io", "aws-amplify": "Amplify UI", "mui": "MUI X locale",
+# Product label per repository. The grid shows the label of the repository
+# whose PRs the status refers to, so "Merged" never sits under a product
+# whose PRs are still in review.
+REPO_AREAS = {
+    "microsoft/qdk": "Quantum Dev Kit", "nvidia/cudaq-pulse": "CUDA-Q Pulse",
+    "google-deepmind/mujoco": "MuJoCo", "kubernetes/website": "Website",
+    "google-gemini/cookbook": "Cookbook", "flutter/website": "Website",
+    "keras-team/keras-io": "keras.io", "aws-amplify/amplify-ui": "Amplify UI",
+    "mui/mui-x": "MUI X", "amazon-braket/amazon-braket-examples": "Braket Examples",
+    "amazon-braket/amazon-braket-default-simulator-python": "Braket Simulator",
+    "amazon-braket/amazon-braket-algorithm-library": "Algorithm Library",
+    "nvidia/cuda-quantum": "CUDA-Q", "nasa/cea": "CEA", "apple/pkl": "Pkl",
 }
 
 
@@ -94,7 +102,7 @@ def group(items: list[dict], repo_meta) -> list[dict]:
         o = orgs.setdefault(owner.lower(), {"login": owner, "merged": 0, "open": 0, "stars": 0, "repos": {}})
         o["merged" if merged else "open"] += 1
         o["stars"] = max(o["stars"], meta["stars"])
-        r = o["repos"].setdefault(repo, [0, 0])
+        r = o["repos"].setdefault(repo, [0, 0, meta["stars"]])
         r[0 if merged else 1] += 1
 
     def rank(o):
@@ -104,11 +112,22 @@ def group(items: list[dict], repo_meta) -> list[dict]:
     out = sorted(orgs.values(), key=rank)
     for o in out:
         k = o["login"].lower()
-        best = max(o["repos"].items(), key=lambda kv: (kv[1][0], kv[1][1]))[0]
         o["name"] = NAMES.get(k, o["login"])
-        o["area"] = AREAS.get(k, best.split("/")[1])
         o["status"] = "Merged" if o["merged"] else "In review"
+        o["area"] = area(shown_repo(o["repos"], o["merged"] > 0))
     return out
+
+
+def shown_repo(repos: dict[str, list[int]], merged: bool) -> str:
+    """The repository behind the status shown: where the merged PRs are if any
+    merged, otherwise where the open PRs are. Ties go to the bigger repository."""
+    i = 0 if merged else 1
+    return max((r for r, c in repos.items() if c[i]), key=lambda r: (repos[r][i], repos[r][2]))
+
+
+def area(repo: str) -> str:
+    """Product label for a repository; defaults to the repository's name."""
+    return REPO_AREAS.get(repo.lower(), repo.split("/")[1])
 
 
 def nb(text: str) -> str:
