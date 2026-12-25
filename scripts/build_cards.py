@@ -56,7 +56,7 @@ SPACES = [
     ("Mars 2100", "🪐", "Three.js", "mars-2100", "#EA580C", "#B91C1C"),
     ("Quantum Simulation", "🌊", "3D render", "quantum-sim", "#06B6D4", "#6366F1"),
     ("Learn AI", "🧠", "Static site", "learn-ai", "#10B981", "#0EA5E9"),
-    ("Quantum Lab Access", "🔬", "Web app", "quantum-lab", "#FACC15", "#F97316"),
+    ("Quantum Computing 3D", "🧊", "Three.js", "quantum-computing-3d", "#FACC15", "#F97316"),
 ]
 
 LANG_COLOR = {

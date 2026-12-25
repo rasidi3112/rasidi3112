@@ -45,7 +45,7 @@
 
 <p>
   <a href="https://quantum-computing-simulation.streamlit.app/"><img src="assets/spaces/circuit-sim.svg" width="32%" alt="Quantum Circuit Simulator"/></a> <a href="https://black-hole-quantum-chaos.netlify.app/"><img src="assets/spaces/black-hole.svg" width="32%" alt="Black Hole × Quantum Chaos"/></a> <a href="https://rasidi3112.github.io/mars-2100/"><img src="assets/spaces/mars-2100.svg" width="32%" alt="Mars 2100"/></a><br/>
-  <a href="https://rasidi3112.github.io/quantum-simulation/"><img src="assets/spaces/quantum-sim.svg" width="32%" alt="Quantum Simulation"/></a> <a href="https://rasidi3112.github.io/learn-artificial-intelligence/"><img src="assets/spaces/learn-ai.svg" width="32%" alt="Learn AI"/></a> <a href="https://quantum-lab-acces.netlify.app/"><img src="assets/spaces/quantum-lab.svg" width="32%" alt="Quantum Lab Access"/></a><br/>
+  <a href="https://rasidi3112.github.io/quantum-simulation/"><img src="assets/spaces/quantum-sim.svg" width="32%" alt="Quantum Simulation"/></a> <a href="https://rasidi3112.github.io/learn-artificial-intelligence/"><img src="assets/spaces/learn-ai.svg" width="32%" alt="Learn AI"/></a> <a href="https://rasidi3112.github.io/quantum-computing-3D/"><img src="assets/spaces/quantum-computing-3d.svg" width="32%" alt="Quantum Computing 3D"/></a><br/>
 </p>
 
 <sub><b>Stack</b> · Qiskit · PennyLane · PyTorch · NumPy/SciPy · CuPy · Ollama · MCP · TypeScript · React · Three.js · Streamlit · Flutter</sub>
