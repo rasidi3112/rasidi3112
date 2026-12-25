@@ -2,7 +2,8 @@
 """Generate the self-hosted SVG assets used by the profile README.
 
 Writes:
-  assets/cards/<repo>.svg  one card per featured repository (live star count)
+  assets/cards/<repo>.svg  one card per featured repository (live star count),
+                           drawn by scripts/project_cards.py
   assets/spaces/<key>.svg  one tile per live demo (static)
   assets/readout.svg       pills with totals measured from the public repos
 
@@ -24,28 +25,10 @@ from collections import Counter
 from html import escape
 from pathlib import Path
 
+from project_cards import CARDS, card
+
 USER = "rasidi3112"
 ROOT = Path(__file__).resolve().parent.parent
-
-# Featured repositories, in display order: (repo, tag).
-FEATURED = [
-    ("Quantum-Machine-Learning", "qml"),
-    ("quantum-chaos-framework", "physics"),
-    ("quantum-simulation", "physics"),
-    ("Quantum-crypto", "security"),
-    ("Q-Edge", "qml"),
-    ("pondok-ai", "ai"),
-    ("qmutate", "testing"),
-    ("quantum-ai-lab", "qml"),
-]
-
-TAG = {  # tag -> (label, symbol, gradient from, gradient to)
-    "qml": ("Quantum ML", "ψ", "#FFD21E", "#FF9D00"),
-    "physics": ("Quantum Physics", "ℏ", "#A5B4FC", "#6366F1"),
-    "security": ("Post-Quantum Crypto", "⚿", "#F9A8D4", "#EC4899"),
-    "ai": ("AI Systems", "∇", "#6EE7B7", "#10B981"),
-    "testing": ("Quantum Testing", "✓", "#FCD34D", "#F59E0B"),
-}
 
 # Live demos: (title, emoji, runtime, file key, from, to). When
 # assets/spaces/bg/<key>.jpg exists (a capture of the demo itself) it becomes
@@ -58,11 +41,6 @@ SPACES = [
     ("Learn AI", "🧠", "Static site", "learn-ai", "#10B981", "#0EA5E9"),
     ("Quantum Computing 3D", "🧊", "Three.js", "quantum-computing-3d", "#FACC15", "#F97316"),
 ]
-
-LANG_COLOR = {
-    "Python": "#3572A5", "TypeScript": "#3178C6", "JavaScript": "#F1E05A",
-    "Jupyter Notebook": "#DA5B0B", "Dart": "#00B4AB", "HTML": "#E34C26",
-}
 
 MONO = 'ui-monospace,SFMono-Regular,Menlo,Consolas,&quot;DejaVu Sans Mono&quot;,monospace'
 SANS = '-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Inter,Helvetica,Arial,&quot;DejaVu Sans&quot;,sans-serif'
@@ -102,39 +80,6 @@ def motion(i: int) -> str:
     .sheen{{transform:translateX(-160px);animation:sheen 7s {1.4 + d * 1.6:.2f}s cubic-bezier(.4,0,.2,1) infinite}}
     @keyframes sheen{{0%{{transform:translateX(-160px)}}22%,100%{{transform:translateX(560px)}}}}
     @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.rise{{opacity:1}}.pop{{transform:none}}.sheen{{display:none}}}}"""
-
-
-def card(repo: dict, tag: str, i: int = 0) -> str:
-    label, sym, c0, c1 = TAG[tag]
-    name = escape(repo["name"])
-    lang = repo.get("language") or ""
-    lcol = LANG_COLOR.get(lang, "#9CA3AF")
-    stars = fmt(repo.get("stargazers_count", 0))
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="440" height="88" viewBox="0 0 440 88" role="img" aria-label="{name}, {label}, {lang}, {stars} stars">
-  <title>{name}</title>
-  <defs>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c0}"/><stop offset="1" stop-color="{c1}"/></linearGradient>
-    <linearGradient id="light" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{c0}" stop-opacity="0"/><stop offset=".5" stop-color="{c0}" stop-opacity=".16"/><stop offset="1" stop-color="{c0}" stop-opacity="0"/></linearGradient>
-    <clipPath id="clip"><rect x="1" y="1" width="438" height="86" rx="14"/></clipPath>
-  </defs>
-  <style>
-    .o{{font:15px {SANS};fill:#9CA3AF}}
-    .n{{font:600 15px {SANS};fill:#111827}}
-    .m{{font:13px {SANS};fill:#6B7280}}
-    .s{{font:700 20px {SANS};fill:#fff}}{motion(i)}
-  </style>
-  <g class="rise">
-    <rect x="1" y="1" width="438" height="86" rx="14" fill="#fff" stroke="#E5E7EB" stroke-width="1.5"/>
-    <g clip-path="url(#clip)"><g transform="skewX(-20)"><rect class="sheen" x="0" y="-20" width="120" height="130" fill="url(#light)"/></g></g>
-    <g class="pop">
-      <rect x="18" y="20" width="48" height="48" rx="12" fill="url(#accent)"/>
-      <text x="42" y="45" class="s" text-anchor="middle" dominant-baseline="central">{sym}</text>
-    </g>
-    <text x="82" y="38" class="o">rasidi3112/<tspan class="n">{name}</tspan></text>
-    <text x="82" y="64" class="m">{escape(label)}  ·  <tspan fill="{lcol}">●</tspan> {escape(lang)}  ·  ☆ {stars}</text>
-  </g>
-</svg>
-'''
 
 
 # Ken Burns drift per tile: (scale, dx, dy) at the far end of the loop.
@@ -214,12 +159,12 @@ def main() -> int:
 
     out = ROOT / "assets" / "cards"
     out.mkdir(parents=True, exist_ok=True)
-    for i, (name, tag) in enumerate(FEATURED):
+    for name in CARDS:
         repo = by_name.get(name)
         if repo is None:
             print(f"warning: {name} not found, card left as is", file=sys.stderr)
             continue
-        (out / f"{name}.svg").write_text(card(repo, tag, i), encoding="utf-8")
+        (out / f"{name}.svg").write_text(card(repo), encoding="utf-8")
     spaces = ROOT / "assets" / "spaces"
     spaces.mkdir(parents=True, exist_ok=True)
     for i, (title, emoji, runtime, key, c0, c1) in enumerate(SPACES):
