@@ -29,7 +29,7 @@
   </tr>
 </table>
 
-<sub>Also merged in MUI, Open WebUI, Angular, Ant Design, RAGFlow, Logseq and Google Chrome · <a href="https://github.com/search?q=author%3Arasidi3112%20is%3Apr%20is%3Amerged&amp;type=pullrequests">all merged PRs →</a></sub>
+<sub>Also merged in MUI, Dify, Open WebUI, Angular, Ant Design, RAGFlow, Logseq and Google Chrome · <a href="https://github.com/search?q=author%3Arasidi3112%20is%3Apr%20is%3Amerged&amp;type=pullrequests">all merged PRs →</a></sub>
 <!-- CONTRIB:END -->
 
 ### Projects
