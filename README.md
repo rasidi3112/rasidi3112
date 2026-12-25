@@ -38,7 +38,7 @@
   <a href="https://github.com/rasidi3112/Quantum-Machine-Learning"><img src="assets/cards/Quantum-Machine-Learning.svg" width="49%" alt="Quantum-Machine-Learning"/></a> <a href="https://github.com/rasidi3112/quantum-chaos-framework"><img src="assets/cards/quantum-chaos-framework.svg" width="49%" alt="quantum-chaos-framework"/></a><br/>
   <a href="https://github.com/rasidi3112/quantum-simulation"><img src="assets/cards/quantum-simulation.svg" width="49%" alt="quantum-simulation"/></a> <a href="https://github.com/rasidi3112/Quantum-crypto"><img src="assets/cards/Quantum-crypto.svg" width="49%" alt="Quantum-crypto"/></a><br/>
   <a href="https://github.com/rasidi3112/Q-Edge"><img src="assets/cards/Q-Edge.svg" width="49%" alt="Q-Edge"/></a> <a href="https://github.com/rasidi3112/pondok-ai"><img src="assets/cards/pondok-ai.svg" width="49%" alt="pondok-ai"/></a><br/>
-  <a href="https://github.com/rasidi3112/qmutate"><img src="assets/cards/qmutate.svg" width="49%" alt="qmutate"/></a> <a href="https://github.com/rasidi3112/helios"><img src="assets/cards/helios.svg" width="49%" alt="helios"/></a><br/>
+  <a href="https://github.com/rasidi3112/qmutate"><img src="assets/cards/qmutate.svg" width="49%" alt="qmutate"/></a> <a href="https://github.com/rasidi3112/quantum-ai-lab"><img src="assets/cards/quantum-ai-lab.svg" width="49%" alt="quantum-ai-lab"/></a><br/>
 </p>
 
 ### Live demos

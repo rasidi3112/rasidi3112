@@ -36,7 +36,7 @@ FEATURED = [
     ("Q-Edge", "qml"),
     ("pondok-ai", "ai"),
     ("qmutate", "testing"),
-    ("helios", "ai"),
+    ("quantum-ai-lab", "qml"),
 ]
 
 TAG = {  # tag -> (label, symbol, gradient from, gradient to)
