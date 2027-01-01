@@ -2,9 +2,10 @@
 """Rebuild the "Open-source contributions" grid in README.md.
 
 Finds every pull request rasidi3112 opened in repositories owned by other
-organisations, keeps the merged and still-open ones, groups them by
-organisation and writes a logo grid between the CONTRIB markers in README.md.
-A new organisation (say, NASA) appears on the next run with its GitHub logo.
+organisations, keeps the merged ones, groups them by organisation and writes a
+logo grid between the CONTRIB markers in README.md. Pull requests still in
+review are not shown; once the first one in an organisation (say, NASA) is
+merged, it takes its place in the grid on the next run.
 
 Ordering: organisations in PRIORITY first, in that order; any other
 organisation after them, by the star count of the repository contributed to.
@@ -30,9 +31,10 @@ TOP, COLS = 10, 5
 
 # Prestige order, best known first. Lower-case GitHub logins.
 PRIORITY = [
-    "nasa", "openai", "anthropics", "microsoft", "google", "nvidia", "google-deepmind", "deepmind",
+    "nasa", "nasa-ammos", "openai", "anthropics", "microsoft", "google", "nvidia", "google-deepmind", "deepmind",
     "apple", "meta", "facebook", "facebookresearch", "pytorch", "tensorflow", "aws", "amazon-braket",
-    "awslabs", "ibm", "qiskit", "kubernetes", "google-gemini", "flutter", "keras-team", "huggingface",
+    "awslabs", "ibm", "qiskit", "kubernetes", "google-gemini", "flutter", "keras-team", "googlechrome", "angular",
+    "huggingface",
     "aws-amplify", "mui", "vercel", "nodejs", "rust-lang", "golang", "python", "numpy", "scipy",
 ]
 
@@ -41,17 +43,18 @@ SKIP = {"hashgraph-online"}
 
 # Display names where the organisation's own name is long or missing.
 NAMES = {
-    "microsoft": "Microsoft", "nvidia": "NVIDIA", "google-deepmind": "DeepMind",
+    "microsoft": "Microsoft", "google": "Google", "nvidia": "NVIDIA", "google-deepmind": "DeepMind",
     "amazon-braket": "Amazon Braket", "kubernetes": "Kubernetes", "google-gemini": "Google Gemini",
     "flutter": "Flutter", "keras-team": "Keras", "aws-amplify": "AWS Amplify", "mui": "MUI",
     "ant-design": "Ant Design", "open-webui": "Open WebUI", "logseq": "Logseq",
     "infiniflow": "RAGFlow", "langgenius": "Dify", "apple": "Apple", "angular": "Angular",
-    "googlechrome": "Google Chrome", "hashgraph-online": "Hashgraph Online", "nasa": "NASA",
+    "googlechrome": "Google Chrome", "hashgraph-online": "Hashgraph Online", "nasa": "NASA", "nasa-ammos": "NASA AMMOS",
+    "puppeteer": "Puppeteer", "aws-powertools": "Powertools for AWS",
+    "aws-cloudformation": "AWS CloudFormation", "tensorcircuit": "TensorCircuit",
 }
 
 # Product label per repository. The grid shows the label of the repository
-# whose PRs the status refers to, so "Merged" never sits under a product
-# whose PRs are still in review.
+# with the merged PRs, never of one whose PRs are still in review.
 REPO_AREAS = {
     "microsoft/qdk": "Quantum Dev Kit", "nvidia/cudaq-pulse": "CUDA-Q Pulse",
     "google-deepmind/mujoco": "MuJoCo", "kubernetes/website": "Website",
@@ -61,6 +64,9 @@ REPO_AREAS = {
     "amazon-braket/amazon-braket-default-simulator-python": "Braket Simulator",
     "amazon-braket/amazon-braket-algorithm-library": "Algorithm Library",
     "nvidia/cuda-quantum": "CUDA-Q", "nasa/cea": "CEA", "apple/pkl": "Pkl",
+    "google/go-cloud": "Go Cloud", "microsoft/data-formulator": "Data Formulator",
+    "microsoft/rushstack": "Rush Stack", "googlechrome/lighthouse": "Lighthouse",
+    "angular/angular": "Framework",
 }
 
 
@@ -86,24 +92,24 @@ def search_prs(token: str | None) -> list[dict]:
 
 
 def group(items: list[dict], repo_meta) -> list[dict]:
-    """One entry per organisation: status, area, link and ranking key."""
+    """One entry per organisation with a merged PR, best known first."""
     orgs: dict[str, dict] = {}
     for it in items:
         repo = it["repository_url"].split("/repos/")[1]
         owner = repo.split("/")[0]
         merged = bool((it.get("pull_request") or {}).get("merged_at"))
-        if it["state"] == "closed" and not merged:
-            continue  # closed without merge: not a contribution
+        if not merged:
+            continue  # in review or closed without merge: not shown
         meta = repo_meta(repo)
         if owner.lower() in SKIP:
             continue
         if meta["owner_type"] != "Organization":
             continue  # personal accounts are not companies
-        o = orgs.setdefault(owner.lower(), {"login": owner, "merged": 0, "open": 0, "stars": 0, "repos": {}})
-        o["merged" if merged else "open"] += 1
+        o = orgs.setdefault(owner.lower(), {"login": owner, "merged": 0, "stars": 0, "repos": {}})
+        o["merged"] += 1
         o["stars"] = max(o["stars"], meta["stars"])
-        r = o["repos"].setdefault(repo, [0, 0, meta["stars"]])
-        r[0 if merged else 1] += 1
+        r = o["repos"].setdefault(repo, [0, meta["stars"]])
+        r[0] += 1
 
     def rank(o):
         k = o["login"].lower()
@@ -113,16 +119,13 @@ def group(items: list[dict], repo_meta) -> list[dict]:
     for o in out:
         k = o["login"].lower()
         o["name"] = NAMES.get(k, o["login"])
-        o["status"] = "Merged" if o["merged"] else "In review"
-        o["area"] = area(shown_repo(o["repos"], o["merged"] > 0))
+        o["area"] = area(shown_repo(o["repos"]))
     return out
 
 
-def shown_repo(repos: dict[str, list[int]], merged: bool) -> str:
-    """The repository behind the status shown: where the merged PRs are if any
-    merged, otherwise where the open PRs are. Ties go to the bigger repository."""
-    i = 0 if merged else 1
-    return max((r for r, c in repos.items() if c[i]), key=lambda r: (repos[r][i], repos[r][2]))
+def shown_repo(repos: dict[str, list[int]]) -> str:
+    """The repository with the most merged PRs. Ties go to the bigger repository."""
+    return max(repos, key=lambda r: repos[r])
 
 
 def area(repo: str) -> str:
@@ -135,7 +138,7 @@ def nb(text: str) -> str:
 
 
 def render(orgs: list[dict]) -> str:
-    top, rest = orgs[:TOP], [o for o in orgs[TOP:] if o["merged"]]
+    top, rest = orgs[:TOP], orgs[TOP:]
     cells = []
     for o in top:
         q = urllib.parse.quote(f"is:pr author:{USER} org:{o['login']}")
@@ -143,7 +146,7 @@ def render(orgs: list[dict]) -> str:
         cells.append(
             f'    <td align="center" width="{100 // COLS}%"><img src="assets/spacer.svg" width="112" height="1" alt=""/><br/>'
             f'<a href="{url}"><img src="https://github.com/{o["login"]}.png?size=96" width="44" height="44" alt="{o["name"]}"/><br/>'
-            f'<b>{nb(o["name"])}</b></a><br/><sub>{nb(o["area"])}<br/>{o["status"]}</sub></td>')
+            f'<b>{nb(o["name"])}</b></a><br/><sub>{nb(o["area"])}<br/>Merged</sub></td>')
     rows = "\n".join("  <tr>\n" + "\n".join(cells[i:i + COLS]) + "\n  </tr>" for i in range(0, len(cells), COLS))
     all_url = (f"https://github.com/search?q={urllib.parse.quote(f'author:{USER} is:pr is:merged')}"
                "&amp;type=pullrequests")
@@ -182,7 +185,7 @@ def main() -> int:
         return 1
     new = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda _: render(orgs), text, flags=re.S)
     README.write_text(new, encoding="utf-8")
-    print("contributions:", ", ".join(f"{o['name']} ({o['status']})" for o in orgs))
+    print("contributions:", ", ".join(f"{o['name']} ({o['merged']})" for o in orgs))
     return 0
 
 
